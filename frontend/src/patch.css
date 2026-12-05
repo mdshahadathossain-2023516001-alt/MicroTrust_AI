@@ -1,0 +1,9 @@
+/* Demo presentation tweaks: no demo-date clock or banner; passbook opens directly under its card header; audit log shows no timestamps. */
+.clock, .demo-banner { display: none !important; }
+.card:has(> div.mt > div > .stats) { display: flex; flex-direction: column; }
+.card:has(> div.mt > div > .stats) > .card-head { order: -2; }
+.card > div.mt:has(> div > .stats) { order: -1; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fffefa; }
+.table-tight:has(code) th:first-child, .table-tight:has(code) td:first-child { display: none; }
+@media (max-width: 900px) { .card-head { flex-direction: column; } .card-actions { justify-content: flex-start; } .topbar { position: static; } }
+.field:has(> input[type=date]) { display: none; }
+.table-tight:has(input[type=date]) th:nth-child(3), .table-tight:has(input[type=date]) td:nth-child(3) { display: none; }
